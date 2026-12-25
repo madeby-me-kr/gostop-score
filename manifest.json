@@ -1,0 +1,26 @@
+{
+  "name": "고스톱 점수판 - 명절 가족 화투 점수 계산기",
+  "short_name": "고스톱 점수판",
+  "description": "오프라인 가족·친목 화투 놀이의 점수와 배수(고·광박·피박·멍박·흔들기·나가리·광팔기)를 자동 계산하고 결산 영수증 카드로 정리하는 무료 점수판",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EF",
+  "theme_color": "#1B263B",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,23 +1,8 @@
-const CACHE_NAME = 'gostop-score-v1.0.0';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './styles.css',
-  './manifest.json',
-  './privacy.html',
-  './terms.html',
-  './icons/icon.svg',
-  './js/adConfig.js',
-  './js/admobClient.js',
-  './js/gostop_engine.js',
-  './js/receipt_canvas.js',
-  './js/app.js'
-];
+// GoStop Score v2 Service Worker (clears v1 caches, network-first)
+const CACHE_NAME = 'gostop-score-v2.0.0';
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
-  );
+self.addEventListener('install', () => {
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,14 +19,14 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (!resp || resp.status !== 200 || resp.type !== 'basic') return resp;
-        const clone = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200 && resp.type === 'basic') {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
         return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
   );
 });

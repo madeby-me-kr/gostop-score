@@ -1,65 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
   <defs>
+    <!-- Soft clean Toss-friendly sky background (distinct against white list & dark cards) -->
     <linearGradient id="bgLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+    <linearGradient id="hwatuRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+    <linearGradient id="hwatuRedDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="scoreBlue" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3182F6" />
       <stop offset="100%" stop-color="#1B64DA" />
     </linearGradient>
-    <linearGradient id="cardCrimson" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E53E49" />
-      <stop offset="100%" stop-color="#C81E2B" />
-    </linearGradient>
-    <linearGradient id="badgeGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD166" />
-      <stop offset="100%" stop-color="#F59E0B" />
-    </linearGradient>
-    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.22" />
+    <filter id="drop" x="-16%" y="-16%" width="132%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.22" />
     </filter>
   </defs>
 
   <rect width="600" height="600" fill="url(#bgLight)" />
-  <circle cx="118" cy="128" r="14" fill="#FFFFFF" fill-opacity="0.22" />
-  <circle cx="496" cy="164" r="9" fill="#FFFFFF" fill-opacity="0.25" />
 
-  <!-- Subtle tilted accent card behind -->
-  <g transform="translate(232 292) rotate(-11)" filter="url(#cardShadow)">
-    <rect x="-102" y="-150" width="204" height="300" rx="30" fill="url(#cardCrimson)" />
-    <circle cx="0" cy="-42" r="52" fill="#FFF7ED" />
-    <path d="M-76 58 Q0 -6 76 58 L76 118 Q76 126 68 126 L-68 126 Q-76 126 -76 118 Z" fill="#191F28" />
-    <circle cx="0" cy="64" r="24" fill="url(#badgeGold)" />
+  <!-- BACK CARD: 1월 송학 (일광 — Sun & Pine Hwatu motif, tilted left) -->
+  <g transform="translate(212 288) rotate(-14)" filter="url(#drop)">
+    <!-- Outer crisp white framing + iconic Hwatu red border -->
+    <rect x="-132" y="-196" width="264" height="392" rx="34" fill="#FFFFFF" />
+    <rect x="-120" y="-184" width="240" height="368" rx="24" fill="url(#hwatuRedDark)" />
+    <!-- Cream sky inside card -->
+    <rect x="-98" y="-162" width="196" height="324" rx="14" fill="#FFFBEB" />
+    <!-- Bold crimson rising sun -->
+    <circle cx="-18" cy="-76" r="56" fill="#DC2626" />
+    <!-- Minimalist pine foliage (green) -->
+    <path d="M-98 44 Q-36 -6 34 42 Q74 68 98 38 L98 162 L-98 162 Z" fill="#15803D" />
+    <!-- Stylized dark pine branches -->
+    <path d="M-98 92 Q-20 42 56 108 L56 162 L-98 162 Z" fill="#111827" />
+    <!-- Cute red/gold blossom accent dots -->
+    <circle cx="48" cy="-98" r="14" fill="#F59E0B" />
+    <circle cx="64" cy="-64" r="10" fill="#DC2626" />
   </g>
 
-  <!-- Crisp white scoreboard card in front -->
-  <g transform="translate(332 308) rotate(5)" filter="url(#cardShadow)">
-    <rect x="-118" y="-156" width="236" height="312" rx="32" fill="#FFFFFF" />
-    <!-- Top bar inside card -->
-    <rect x="-86" y="-120" width="172" height="48" rx="14" fill="#191F28" />
-    <circle cx="-54" cy="-96" r="12" fill="#3182F6" />
-    <rect x="-30" y="-103" width="90" height="14" rx="7" fill="#FFFFFF" />
+  <!-- FRONT HERO CARD: 8월 공산 팔광 (Full White Moon + Black Mountain on Vivid Hwatu Red — instant GoStop icon!) -->
+  <g transform="translate(342 296) rotate(7)" filter="url(#drop)">
+    <!-- Crisp white outer rim for separation -->
+    <rect x="-140" y="-204" width="280" height="408" rx="36" fill="#FFFFFF" />
+    <!-- Iconic vivid Hwatu Red card body -->
+    <rect x="-126" y="-190" width="252" height="380" rx="24" fill="url(#hwatuRed)" />
+    <!-- Inner crimson sky (classic August Pal-Gwang) -->
+    <rect x="-108" y="-172" width="216" height="344" rx="14" fill="#DC2626" />
 
-    <!-- Row 1 (Leader) -->
-    <rect x="-86" y="-52" width="172" height="44" rx="12" fill="#EBF3FE" />
-    <circle cx="-58" cy="-30" r="11" fill="#1B64DA" />
-    <rect x="-36" y="-36" width="66" height="12" rx="6" fill="#191F28" />
-    <rect x="44" y="-36" width="28" height="12" rx="6" fill="#047857" />
+    <!-- HUGE PURE WHITE FULL MOON (instantly legible even at 48x48px!) -->
+    <circle cx="-14" cy="-72" r="66" fill="#FFFFFF" />
 
-    <!-- Row 2 -->
-    <rect x="-86" y="6" width="172" height="44" rx="12" fill="#F2F4F6" />
-    <circle cx="-58" cy="28" r="11" fill="#94A3B8" />
-    <rect x="-36" y="22" width="74" height="12" rx="6" fill="#4E5968" />
-    <rect x="48" y="22" width="24" height="12" rx="6" fill="#C81E2B" />
+    <!-- Iconic bold Jet-Black rounded mountain hill (공산) -->
+    <path d="M-108 42 Q0 -34 108 42 L108 172 L-108 172 Z" fill="#111827" />
+    <!-- Subtle dark gray ridge highlight for depth -->
+    <path d="M-108 112 Q-12 52 108 116 L108 172 L-108 172 Z" fill="#1F2937" />
 
-    <!-- Row 3 -->
-    <rect x="-86" y="64" width="172" height="44" rx="12" fill="#F2F4F6" />
-    <circle cx="-58" cy="86" r="11" fill="#CBD5E1" />
-    <rect x="-36" y="80" width="60" height="12" rx="6" fill="#64748B" />
-    <rect x="48" y="80" width="24" height="12" rx="6" fill="#C81E2B" />
+    <!-- Classic bright gold "光" circle seal mark (minimalist geometric sun/star dot, no messy tiny kanji) -->
+    <circle cx="66" cy="-124" r="24" fill="#FDE047" />
+    <circle cx="66" cy="-124" r="11" fill="#DC2626" />
   </g>
 
-  <!-- Crisp P (Point) Circular Badge -->
-  <g transform="translate(442 436)" filter="url(#cardShadow)">
-    <circle cx="0" cy="0" r="64" fill="url(#badgeGold)" />
-    <circle cx="0" cy="0" r="52" fill="#FFFFFF" />
-    <text x="0" y="21" text-anchor="middle" font-family="Pretendard, -apple-system, BlinkMacSystemFont, sans-serif" font-size="64" font-weight="900" fill="#1B64DA">P</text>
+  <!-- BOTTOM-RIGHT SCOREBOARD BADGE ("점수" pill in Toss Blue, crisp even at 48x48px) -->
+  <g transform="translate(432 468)" filter="url(#drop)">
+    <rect x="-118" y="-66" width="236" height="132" rx="66" fill="#FFFFFF" />
+    <rect x="-106" y="-54" width="212" height="108" rx="54" fill="url(#scoreBlue)" />
+    <!-- Clean check + bold 점수 text -->
+    <text
+      x="0"
+      y="27"
+      text-anchor="middle"
+      font-family="Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif"
+      font-size="78"
+      font-weight="900"
+      letter-spacing="-2"
+      fill="#FFFFFF"
+    >점수</text>
   </g>
 </svg>

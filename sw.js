@@ -1,5 +1,5 @@
 // GoStop Score v2 Service Worker (clears v1 caches, network-first)
-const CACHE_NAME = 'gostop-score-v2.0.0';
+const CACHE_NAME = 'gostop-score-v2.0.1';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
